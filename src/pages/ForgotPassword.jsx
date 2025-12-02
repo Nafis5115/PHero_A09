@@ -1,7 +1,17 @@
-import React from "react";
-import { Link } from "react-router";
+import React, { useContext } from "react";
+import { Link, useNavigate } from "react-router";
+import { AuthContext } from "../context/AuthContext";
 
 const ForgotPassword = () => {
+  const { passwordReset } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const handlePasswordReset = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    passwordReset(email)
+      .then(() => navigate("/login"))
+      .catch(() => {});
+  };
   return (
     <div>
       <section
@@ -14,11 +24,12 @@ const ForgotPassword = () => {
             Enter your email and we'll redirect you to your email provider with
             instructions (UI mock).
           </p>
-          <form className="mt-4 space-y-4">
+          <form onSubmit={handlePasswordReset} className="mt-4 space-y-4">
             <div>
               <label className="text-sm text-gray-600">Email</label>
               <input
                 type="email"
+                name="email"
                 id="forgot-email"
                 placeholder="you@example.com"
                 className="mt-1 w-full p-3 border rounded"
